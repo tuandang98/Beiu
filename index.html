@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8f5ef" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mầm Nhỏ" />
+  <meta name="description" content="Nhật ký chăm sóc và theo dõi sự phát triển của bé." />
+  <title>Mầm Nhỏ — Nhật ký chăm bé</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="avatar" id="editProfile" aria-label="Chỉnh sửa hồ sơ bé">MN</button>
+      <div class="identity">
+        <p>Xin chào, gia đình</p>
+        <h1 id="babyName">Coca <span>✦</span></h1>
+      </div>
+      <button class="icon-button" id="openReminder" aria-label="Lịch nhắc"><span>♧</span><i id="reminderDot"></i></button>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="date-row">
+          <div><p id="todayLabel"></p><strong id="babyAge">Tuổi của Coca</strong></div>
+          <button class="pill-button" id="jumpToday">Hôm nay</button>
+        </div>
+
+        <article class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">NHỊP SINH HOẠT HÔM NAY</span>
+            <h2 id="heroMessage">Một ngày mới của con bắt đầu thật dịu dàng.</h2>
+          </div>
+          <div class="sun" aria-hidden="true"><span>☀</span></div>
+          <div class="hero-stats">
+            <div><span>◒</span><p>Ngủ</p><strong id="sleepTotal">0 giờ</strong></div>
+            <div><span>◉</span><p>Cữ bú</p><strong id="feedTotal">0 lần</strong></div>
+            <div><span>♢</span><p>Thay tã</p><strong id="diaperTotal">0 lần</strong></div>
+          </div>
+        </article>
+
+        <section class="health-watch" id="healthWatch">
+          <div class="section-heading alert-heading"><div><span class="eyebrow">THEO DÕI HÔM NAY</span><h2>Tín hiệu cần chú ý</h2></div><span class="watch-count" id="watchCount">0</span></div>
+          <div id="alertList" class="alert-list"></div>
+        </section>
+
+        <div class="section-heading"><div><span class="eyebrow">GHI NHANH</span><h2>Con vừa làm gì?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card peach" data-add="feed"><span class="quick-icon">◉</span><strong>Bú sữa</strong><small>Ghi cữ bú</small><i>＋</i></button>
+          <button class="quick-card blue" data-add="sleep"><span class="quick-icon">☾</span><strong>Đi ngủ</strong><small>Bắt đầu giấc</small><i>＋</i></button>
+          <button class="quick-card yellow" data-add="diaper"><span class="quick-icon">♢</span><strong>Thay tã</strong><small>Ướt hay bẩn?</small><i>＋</i></button>
+          <button class="quick-card green" data-add="note"><span class="quick-icon">✎</span><strong>Ghi chú</strong><small>Sức khỏe, niềm vui</small><i>＋</i></button>
+        </div>
+
+        <div class="section-heading timeline-heading"><div><span class="eyebrow">NHẬT KÝ</span><h2>Gần đây</h2></div><button data-nav="history">Xem tất cả</button></div>
+        <div class="timeline" id="recentTimeline"></div>
+      </section>
+
+      <section class="page" id="historyPage">
+        <div class="page-title"><span class="eyebrow">NHẬT KÝ CỦA CON</span><h2>Lịch sử hoạt động</h2><p>Mọi khoảnh khắc nhỏ, ở cùng một nơi.</p></div>
+        <div class="filter-row" id="historyFilters">
+          <button class="active" data-filter="all">Tất cả</button><button data-filter="feed">Bú</button><button data-filter="sleep">Ngủ</button><button data-filter="diaper">Tã</button><button data-filter="note">Ghi chú</button>
+        </div>
+        <div class="timeline full" id="historyTimeline"></div>
+      </section>
+
+      <section class="page" id="growthPage">
+        <div class="page-title"><span class="eyebrow">LỚN LÊN MỖI NGÀY</span><h2>Tăng trưởng</h2><p>Theo dõi những thay đổi đáng yêu của con.</p></div>
+        <article class="growth-summary">
+          <div><small>Cân nặng gần nhất</small><strong id="latestWeight">— kg</strong></div>
+          <div><small>Chiều cao gần nhất</small><strong id="latestHeight">— cm</strong></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-head"><div><strong>Biểu đồ phát triển</strong><small id="growthAssessment">Thêm ngày sinh, giới tính và số đo để đánh giá.</small></div><div class="chart-tabs"><button class="active" data-chart="weight">Cân nặng</button><button data-chart="height">Chiều cao</button></div></div>
+          <div class="chart-legend"><span><i class="baby-line"></i>Số đo của bé</span><span id="whoLegend"><i class="who-band"></i>Vùng WHO -2 đến +2 SD</span></div>
+          <div id="growthChart" class="growth-chart" role="img" aria-label="Biểu đồ tăng trưởng của bé"></div>
+        </article>
+        <button class="primary full-width" id="addGrowth">＋ Thêm số đo mới</button>
+        <div class="section-heading"><div><span class="eyebrow">LỊCH SỬ</span><h2>Các lần đo</h2></div></div>
+        <div id="growthList" class="growth-list"></div>
+        <div class="medical-note"><span>♡</span><p><strong>Một lời nhắc nhỏ</strong>Biểu đồ dùng chuẩn tăng trưởng WHO 0–5 tuổi. Một số đo riêng lẻ không phải chẩn đoán; xu hướng qua nhiều lần đo và đánh giá của bác sĩ mới quan trọng.</p></div>
+      </section>
+
+      <section class="page" id="reminderPage">
+        <div class="page-title"><span class="eyebrow">ĐỪNG BỎ LỠ</span><h2>Lịch của bé</h2><p>Tiêm chủng, tái khám và những việc cần nhớ.</p></div>
+        <button class="primary full-width" id="addReminder">＋ Thêm lịch nhắc</button>
+        <div id="reminderList" class="reminder-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="active" data-page="home"><span>⌂</span>Hôm nay</button>
+      <button data-page="history"><span>≡</span>Nhật ký</button>
+      <button class="nav-add" id="centralAdd" aria-label="Ghi hoạt động"><span>＋</span></button>
+      <button data-page="growth"><span>⌁</span>Tăng trưởng</button>
+      <button data-page="reminder"><span>♧</span>Lịch nhắc</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-handle"></div>
+      <div class="modal-header"><div><span class="eyebrow" id="modalEyebrow">THÊM HOẠT ĐỘNG</span><h2 id="modalTitle">Con vừa làm gì?</h2></div><button class="close-modal" aria-label="Đóng">×</button></div>
+      <form id="entryForm"></form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <aside class="install-card" id="installCard" hidden>
+    <button class="install-close" id="dismissInstall" aria-label="Đóng">×</button>
+    <img src="icons/icon.svg" alt="" />
+    <div><strong>Cài Mầm Nhỏ trên iPhone</strong><p>Chạm <b>Chia sẻ</b> <span class="share-symbol">⇧</span>, rồi chọn <b>Thêm vào Màn hình chính</b>.</p></div>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
